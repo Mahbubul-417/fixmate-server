@@ -5,6 +5,7 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 const { connectDB } = require("./config/db");
+const serviceRoutes = require("./routes/serviceRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -15,6 +16,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("FixMate Server is running!");
 });
+
+app.use("/api/services", serviceRoutes);
 
 async function startServer() {
   try {
