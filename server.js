@@ -6,6 +6,7 @@ dotenv.config();
 
 const { connectDB } = require("./config/db");
 const serviceRoutes = require("./routes/serviceRoutes");
+const authTestRoutes = require("./routes/authTestRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -18,6 +19,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/services", serviceRoutes);
+app.use("/api/test", authTestRoutes);
 
 async function startServer() {
   try {
