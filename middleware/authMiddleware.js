@@ -43,6 +43,7 @@ const verifyToken = async (req, res, next) => {
 
     req.user = {
       id: userId,
+      name: payload.name,
       email: payload.email,
       role: payload.role,
     };
