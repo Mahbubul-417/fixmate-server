@@ -47,18 +47,18 @@ router.post("/", verifyToken, verifyCustomer, async (req, res) => {
     }
 
     const dateParts = preferredDate.split("-").map(Number);
-const [year, month, day] = dateParts;
+    const [year, month, day] = dateParts;
 
-const requestedDate = new Date(Date.UTC(year, month - 1, day));
-const today = getBangladeshDate();
+    const requestedDate = new Date(Date.UTC(year, month - 1, day));
+    const today = getBangladeshDate();
 
-const validDate =
-  /^\d{4}-\d{2}-\d{2}$/.test(preferredDate) &&
-  requestedDate.getUTCFullYear() === year &&
-  requestedDate.getUTCMonth() === month - 1 &&
-  requestedDate.getUTCDate() === day;
+    const validDate =
+      /^\d{4}-\d{2}-\d{2}$/.test(preferredDate) &&
+      requestedDate.getUTCFullYear() === year &&
+      requestedDate.getUTCMonth() === month - 1 &&
+      requestedDate.getUTCDate() === day;
 
-if (!validDate || preferredDate < today) {
+    if (!validDate || preferredDate < today) {
       return res.status(400).json({
         message: "Preferred date must be today or a future date",
       });
@@ -125,6 +125,9 @@ if (!validDate || preferredDate < today) {
     };
 
     const result = await db.collection("bookings").insertOne(booking);
+    console.log("BOOKING SAVED FOR:", booking.technicianEmail);
+    console.log("SERVICE TECHNICIAN:", service.technicianEmail);
+    console.log("LOGGED-IN CUSTOMER:", req.user.email);
 
     res.status(201).json({
       message: "Repair request submitted successfully",
@@ -173,6 +176,9 @@ router.get(
         .toArray();
 
       res.status(200).json(bookings);
+      console.log("LOGGED-IN TECHNICIAN:", req.user.email);
+      console.log("BOOKINGS FOUND:", bookings.length);
+
     } catch (error) {
       res.status(500).json({
         message: "Failed to fetch repair requests",

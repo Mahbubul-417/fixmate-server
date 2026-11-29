@@ -170,7 +170,7 @@ router.post(
       });
 
       res.status(200).json({
-        checkoutUrl: session.url,
+        url: session.url,
       });
     } catch (error) {
       console.error("Create checkout error:", error);
