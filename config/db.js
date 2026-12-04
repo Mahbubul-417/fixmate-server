@@ -1,15 +1,33 @@
+
 const { MongoClient } = require("mongodb");
 
-const client = new MongoClient(process.env.MONGODB_URI);
-
+let client;
 let db;
 
 const connectDB = async () => {
+  const uri = process.env.MONGODB_URI;
+
+  if (!uri) {
+    throw new Error(
+      "MONGODB_URI is missing. Check your fixmate-server/.env file."
+    );
+  }
+
+  client = new MongoClient(uri);
+
   await client.connect();
+
   db = client.db("FixMate");
+
   console.log("MongoDB connected successfully!");
 };
 
-const getDB = () => db;
+const getDB = () => {
+  if (!db) {
+    throw new Error("Database is not connected.");
+  }
+
+  return db;
+};
 
 module.exports = { connectDB, getDB };
