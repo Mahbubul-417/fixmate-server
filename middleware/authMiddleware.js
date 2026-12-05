@@ -28,10 +28,7 @@ const verifyToken = async (req, res, next) => {
       );
     }
 
-    const { payload } = await jwtVerify(token, JWKS, {
-      issuer: authUrl,
-      audience: authUrl,
-    });
+    const { payload } = await jwtVerify(token, JWKS);
 
     const userId = payload.id || payload.sub;
 
@@ -50,6 +47,8 @@ const verifyToken = async (req, res, next) => {
 
     next();
   } catch (error) {
+    console.error("JWT verification error:", error);
+
     return res.status(401).json({
       message: "Invalid or expired token",
     });
